@@ -1,13 +1,18 @@
 import SwiftUI
 import AppKit
+import IOKit.hid
 
 struct ShortcutHUDSettingsContent: View {
     let delegate: AppDelegate
-    /// Kept current by JorvikKit — see `JorvikPermissionWatcher`. Input
-    /// Monitoring has no system announcement, and here it is inferred from
-    /// whether the event tap could actually be created, which is the only
-    /// thing that matters to us.
-    @StateObject private var inputMonitoring = JorvikPermissionWatcher { HotkeyTap.current != nil }
+    /// Kept current by JorvikKit — see `JorvikPermissionWatcher`. This used to
+    /// infer Input Monitoring from whether the event tap existed, which reads
+    /// "not granted" forever when no hotkey is set, because then no tap is
+    /// ever created. It now reads the permission itself, using the closure
+    /// pattern JorvikKit documents for apps that link IOKit.
+    @StateObject private var inputMonitoring =
+        JorvikPermissionWatcher {
+            IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted
+        }
 
     var body: some View {
         Group {

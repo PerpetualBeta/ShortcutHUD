@@ -18,7 +18,7 @@ Or download it from the [latest release](https://github.com/PerpetualBeta/Shortc
 
 1. Double-click `ShortcutHUD.app` to launch it (or build from source — see below)
 2. A `⌘` icon appears in your menu bar
-3. Grant **Accessibility** and **Input Monitoring** permission when prompted
+3. Grant **Accessibility** and **Input Monitoring**. Input Monitoring prompts when the listener starts. For Accessibility, below macOS 27.3 the system prompt appears; on macOS 27.3 and later macOS shows no prompt, so follow the explainer behind **Grant Access** in Settings
 
 ## Default Hotkey
 
@@ -77,9 +77,9 @@ Auto-updates are handled by Sparkle. Use the **Check for Updates…** entry in t
 
 ### Accessibility (required)
 
-Used to read the menu structure of the captured app and to invoke menu items. Prompted automatically on first launch.
+Used to read the menu structure of the captured app and to invoke menu items. Below macOS 27.3 the system prompt appears on first launch. On macOS 27.3 and later there is no system prompt: **Grant Access** in Settings explains the flow, which is to add ShortcutHUD under **+ → Recently Requested** and choose **Override System Protections**. A grant of **Choose Apps** does not work and shows as **Limited**.
 
-Grant in: **System Settings → Privacy & Security → Accessibility**
+Grant in: **System Settings → Privacy & Security → Accessibility** (macOS 26 and earlier) or **System Settings → Privacy & Security → System & App Protection Override** (macOS 27.3 and later)
 
 ### Input Monitoring (required)
 
