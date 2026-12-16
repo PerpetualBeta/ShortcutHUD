@@ -3,10 +3,10 @@ import AppKit
 
 struct ShortcutHUDSettingsContent: View {
     let delegate: AppDelegate
-    /// Both kept current by JorvikKit — see `JorvikPermissionWatcher`. Accessibility has a
-    /// system announcement; Input Monitoring has none, and here it is inferred from whether
-    /// the event tap could actually be created, which is the only thing that matters to us.
-    @StateObject private var accessibility = JorvikPermissionWatcher.accessibility()
+    /// Kept current by JorvikKit — see `JorvikPermissionWatcher`. Input
+    /// Monitoring has no system announcement, and here it is inferred from
+    /// whether the event tap could actually be created, which is the only
+    /// thing that matters to us.
     @StateObject private var inputMonitoring = JorvikPermissionWatcher { HotkeyTap.current != nil }
 
     var body: some View {
@@ -39,26 +39,13 @@ struct ShortcutHUDSettingsContent: View {
                 )
             }
 
-            Section("Permissions") {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("Accessibility")
-                        Spacer()
-                        if accessibility.isGranted {
-                            Label("Granted", systemImage: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
-                                .font(.caption)
-                        } else {
-                            Button("Grant Access") {
-                                JorvikPermissionWatcher.promptForAccessibility()
-                            }
-                            .font(.caption)
-                        }
-                    }
-                    Text("ShortcutHUD needs Accessibility to read app menus.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+            AccessibilityPermissionSettings(
+                appName: "ShortcutHUD",
+                purpose: "reads the frontmost app's menus to show its shortcuts, so it needs the full grant.",
+                caption: "ShortcutHUD needs Accessibility to read app menus."
+            )
+
+            Section("Input Monitoring") {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("Input Monitoring")

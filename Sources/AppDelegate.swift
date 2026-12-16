@@ -78,11 +78,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, HUDDel
 
         NSApp.setActivationPolicy(.accessory)
 
-        // Prompt for AX permission on first launch — both menu enumeration and the
-        // CGEvent tap require it.
-        _ = AXIsProcessTrustedWithOptions(
-            ["AXTrustedCheckOptionPrompt": true] as CFDictionary
-        )
+        // Ask for AX permission on first launch — both menu enumeration and the
+        // CGEvent tap require it. Version-gated: system prompt below macOS
+        // 27.3, silent registration (Recently Requested) on it.
+        _ = JorvikPermissionWatcher.promptForAccessibility()
 
         createStatusItem()
 
